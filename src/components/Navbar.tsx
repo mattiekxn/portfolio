@@ -1,6 +1,7 @@
 "use client";
 
 import { signOut, useSession } from "next-auth/react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 
 export default function Navbar() {
@@ -9,13 +10,46 @@ export default function Navbar() {
   const adminEmail = "kanyanatsuwanmanee27@gmail.com"; 
   const isAdmin = session?.user?.email?.toLowerCase() === adminEmail.toLowerCase();
 
+  const logoRef = useRef<HTMLAnchorElement>(null);
+  const word = "PORTFOLIO".split("");
+
+  useEffect(() => {
+    const spans = logoRef.current?.querySelectorAll("span");
+
+    spans?.forEach((span, idx) => {
+      span.addEventListener("animationend", (e: any) => {
+        e.target.classList.remove("active");
+      });
+      setTimeout(() => {
+        span.classList.add("active");
+      }, 200 * (idx + 1));
+    });
+  }, []);
+
+  const handleTrigger = (e: React.MouseEvent<HTMLSpanElement>) => {
+    const target = e.currentTarget;
+    target.classList.add("active");
+  };
+
   return (
-    // เปลี่ยนเป็น bg-black (ดำสนิท) และ text-white
     <nav className="flex justify-between items-center px-8 md:px-12 py-8 bg-black sticky top-0 z-50 border-b border-white/5 text-white">
       
       {/* Logo */}
-      <Link href="/" className="text-xl font-bold tracking-tighter hover:text-[#EDDCC6] transition-colors duration-500">
-        PORTFOLIO.
+     <Link 
+        href="/" 
+        ref={logoRef}
+        className="text-xl font-bold tracking-tighter portfolio-logo"
+      >
+        {word.map((char, i) => (
+          <span 
+            key={i} 
+            onClick={handleTrigger}
+            className="hover:text-[#EDDCC6]"
+          >
+            {char}
+          </span>
+        ))}
+        <span onClick={handleTrigger}>.</span> 
       </Link>
 
       <div className="flex gap-12 items-center">
@@ -44,7 +78,7 @@ export default function Navbar() {
                   href="/admin" 
                   className="bg-[#EDDCC6] text-black px-6 py-2 rounded-full text-[10px] uppercase tracking-widest font-bold hover:bg-white transition-all duration-500 active:scale-95 shadow-lg shadow-[#EDDCC6]/10"
                 >
-                  Dashboard
+                  Portfolio
                 </Link>
               )}
               

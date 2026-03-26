@@ -1,97 +1,106 @@
-"use client";
 import { prisma } from "@/lib/db";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
-import Link from "next/link";
 import ProjectCard from "@/components/ProjectCard";
+import AboutTitle from "@/components/AboutTitle";
+import Footer from "@/components/Footer";
+
+import "./hero.css";
 
 export default async function HomePage() {
-  // 1. เช็ค Session เพื่อดูว่าเป็นเจ้าของเว็บไหม
-  const session = await getServerSession(authOptions);
-  const adminEmail = "blabla@gmail.com";
-  const isAdmin = session?.user?.email?.toLowerCase() === adminEmail.toLowerCase();
-
-  // 2. ดึงข้อมูลโปรเจกต์จริงจาก Database
   const projects = await prisma.allProject.findMany({
     orderBy: { createdAt: "desc" },
   });
 
   return (
-    <main className="min-h-screen bg-[#F9F9F9] text-black selection:bg-black selection:text-white">
-      
-      {/* --- Hero Section --- */}
-      <section className="px-8 md:px-12 pt-24 pb-40 max-w-7xl mx-auto">
-        <span className="text-[10px] uppercase tracking-[0.5em] text-gray-400 mb-6 block font-bold">
+    <main className="min-h-screen bg-black text-white selection:bg-[#EDDCC6] selection:text-black">
+      <section className="relative px-8 md:px-12 pt-24 pb-32 max-w-7xl mx-auto flex flex-col items-center justify-center text-center overflow-hidden">
+        <span className="text-[11px] uppercase tracking-[0.6em] text-gray-500 mb-10 block font-bold">
           Based in Thailand
         </span>
-        <h1 className="text-[12vw] leading-[0.85] font-medium tracking-tighter mb-12 italic">
-          Website <br /> 
-          <span className="text-gray-300 italic">— DEVELOPER</span>
-        </h1>
-        <p className="text-lg md:text-xl text-gray-400 max-w-xl leading-relaxed">
-          สร้างสรรค์ประสบการณ์ดิจิทัลที่เน้นความเรียบง่ายแต่ทรงพลัง 
-          ผสมผสานระหว่าง <span className="text-black">Modern Code</span> และ <span className="text-black">Minimal Design</span>
-        </p>
+        <div className="hero-split-wrapper mb-12">
+          <h2 className="split-text-reveal text-6xl md:text-7xl lg:text-8xl">
+            Developer
+            <span>Developer</span>
+            <span>Developer</span>
+            <span className="split-inner-text">Website</span>
+          </h2>
+        </div>
+        <div className="typewriter-wrapper">
+          <div className="inline-block max-w-max">
+           <p className="typewriter-animation">              
+            "Hi, I am a developer shaping the future of the web
+              <br />
+              through purposeful design with a minimalist touch."
+            </p>
+          </div>
+        </div>
       </section>
 
       {/* --- Selected Works Section --- */}
-      <section id="work" className="px-8 md:px-12 py-32 bg-white rounded-[3rem] shadow-[0_-20px_40px_rgba(0,0,0,0.02)]">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex justify-between items-end mb-20 border-b border-gray-100 pb-8">
-            <div>
-              <h2 className="text-4xl font-medium tracking-tighter mb-2">Selected Works</h2>
-              <p className="text-xs text-gray-400 uppercase tracking-widest font-bold">Total Projects ({projects.length})</p>
-            </div>
-          </div>
+<section id="work" className="px-8 md:px-12 py-32 bg-white text-black rounded-[3rem] shadow-[0_-20px_40px_rgba(0,0,0,0.02)]">
+  <div className="max-w-7xl mx-auto">
+    <div className="flex justify-between items-end mb-24 border-b border-gray-100 pb-12">
+      <div className="space-y-2">
+        <h3 className="text-xl font-medium tracking-tighter">Selected Works</h3>
+        <p className="text-[10px] text-gray-400 uppercase tracking-[0.2em] font-bold">
+          Archive / Total ({projects.length})
+        </p>
+      </div>
+    </div>
 
-          {/* Grid แสดงผลงาน */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16">
-            {projects.length > 0 ? (
-              projects.map((project) => (
-                <ProjectCard 
-                  key={project.id} 
-                  project={project} 
-                  isAdmin={isAdmin} 
-                />
-              ))
-            ) : (
-              <div className="col-span-full py-20 text-center border-2 border-dashed border-gray-100 rounded-[2rem]">
-                <p className="text-gray-300 italic">No works added yet.</p>
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-20">
+      {projects.length > 0 ? (
+        projects.map((project) => (
+          <div key={project.id} className="group cursor-none"> 
+            <ProjectCard project={project} />
+          </div>
+        ))
+      ) : (
+        <div className="col-span-full py-40 text-center border border-dashed border-gray-200 rounded-[3rem]">
+          <p className="text-gray-300 italic font-serif">Awaiting new creations...</p>
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+
+      <section id="about" className="px-8 md:px-12 py-32 bg-white text-black border-t border-gray-50">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-gray-100">
+p            <img 
+              src="https://69c41a66db58cba4d742c6bf.imgix.net/portfolio/ks.jpg"
+              alt="Profile"
+              className="w-full h-full object-cover" 
+            />
+          </div>
+          <div className="space-y-8">
+              <AboutTitle />
+            <p className="text-lg text-gray-600 leading-relaxed font-light">
+              I'm Kanyanat Suwanmanee <br />
+              Crafting the future of the web through scalable cloud services and purposeful design. 
+              Committed to continuous growth and aesthetic excellence.
+            </p>
+
+            <div className="space-y-10 pt-10 border-t border-gray-100">
+              <div className="space-y-6">
+                <h3 className="text-[10px] uppercase tracking-[0.5em] text-gray-400 font-bold">Tech Stack & Expertise</h3>
+                
+                <div className="flex flex-wrap gap-3">
+                  {[
+                    'Next.js', 'TypeScript', 'Tailwind CSS', 
+                    'Node.js', 'PostgreSQL', 'Cloud Hosting', 
+                    'UI/UX Design'
+                  ].map((skill) => (
+                    <span key={skill} className="px-5 py-2.5 bg-gray-50 text-[11px] font-bold uppercase tracking-widest text-gray-600 rounded-full border border-gray-100 hover:bg-black hover:text-white hover:border-black transition-all duration-300 cursor-default">
+                      {skill}
+                    </span>
+                  ))}
+                </div>
               </div>
-            )}
+            </div>
           </div>
         </div>
       </section>
-
-        {/* --- About Section ในหน้า app/page.tsx --- */}
-        <section id="about" className="px-12 py-32 grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
-          <div>
-            <img src="/your-profile.jpg" className="rounded-[2rem] filter grayscale hover:grayscale-0 transition-all duration-700" />
-          </div>
-          <div className="space-y-8">
-            <h2 className="text-5xl font-medium tracking-tighter">About Me</h2>
-            <p className="text-xl text-gray-500 leading-relaxed">
-              ผมเป็นนักพัฒนาที่หลงใหลในการสร้าง Digital Experience...
-            </p>
-            {/* ส่วนโชว์สถิติแบบในรูป */}
-            <div className="pt-8 border-t border-gray-100">
-              <span className="text-4xl font-bold tracking-tighter">120%</span>
-              <p className="text-[10px] uppercase tracking-widest text-gray-400">Average increase in engagement</p>
-            </div>
-          </div>
-        </section>
-      {/* --- Footer --- */}
-      <footer className="bg-black text-white pt-40 pb-20 px-12 rounded-t-[3rem] mt-20">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-[4vw] leading-none font-medium tracking-tighter mb-20 hover:italic transition-all cursor-default">
-            LET'S WORK <br /> TOGETHER
-          </h2>
-          <div className="flex flex-col md:flex-row justify-between items-end gap-10 opacity-50 text-[10px] uppercase tracking-[0.2em] font-bold">
-            <p>hello@yourdomain.com</p>
-            <p>© 2026 ALL RIGHTS RESERVED</p>
-          </div>
-        </div>
-      </footer>
-    </main>
+    <Footer />
+  </main>
   );
 }
