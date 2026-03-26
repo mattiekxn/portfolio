@@ -30,15 +30,9 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        {/* 1. หุ้มด้วย Providers เพื่อให้ใช้ Session ได้ทั่วทั้งแอป */}
         <Providers>
-          
-          {/* 2. วาง Navbar ไว้บนสุดของ Body */}
           <Navbar />
-
-          {/* 3. ส่วนของเนื้อหาแต่ละหน้าจะมาโผล่ตรงนี้ */}
           {children}
-
         </Providers>
       </body>
     </html>
